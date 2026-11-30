@@ -6,6 +6,24 @@ The software was used in [Vibmory - Mapping Episodic Memories to Vibrotactile Pa
 
 The current implementation is **Vibmory 2.0.0**: a validated C++20 document/editor core, a Qt 6 Widgets desktop shell, streaming audio preview, atomic project/WAV writes, grouped undo/redo, stable frame identities, device profiles, recovery, and English/German presentation preferences. Windows x64 is the packaged desktop target; Linux CI validates the Qt-free core.
 
+## Screenshots
+
+![Vibmory editor showing a 3x4 wave-sweep pattern with frame thumbnails, the cell inspector and playback settings](docs/screenshots/editor-light.png)
+
+*The editor with a 3×4 grid. Frame thumbnails are on the left, and the selected cell's frequency and amplitude are in the inspector on the right. Cell colour encodes frequency (hue) and amplitude (saturation).*
+
+| Dark theme | German interface |
+| --- | --- |
+| ![Vibmory editor in the dark theme](docs/screenshots/editor-dark.png) | ![Vibmory editor with the German user interface](docs/screenshots/editor-german.png) |
+
+<p align="center">
+  <img src="docs/screenshots/channel-routing.png" alt="Physical channel routing and gains dialog mapping 12 output channels to grid cells" width="480">
+</p>
+
+*Channel routing maps each physical output channel to a logical cell, with a per-channel calibration gain.*
+
+The screenshots show [`docs/screenshots/wave_sweep.vibmory`](docs/screenshots/wave_sweep.vibmory), a sample project you can open in the editor.
+
 ## Architecture at a glance
 
 ![Current production target dependencies](docs/diagrams/Architecture.svg)
