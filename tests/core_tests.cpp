@@ -343,8 +343,8 @@ TEST(codec_rejects_invalid_frame_identities)
 
 TEST(codec_legacy_orientation_and_channel_compatibility)
 {
-    const std::string csv =
-        "1, 2, 3\r\n100, 1,200,2,300,3,\r\n400,4,500,5,600,6,\r\n";
+    const std::string rows = "100, 1,200,2,300,3,\r\n400,4,500,5,600,6,\r\n";
+    const auto csv = "1, 2, 3\r\n" + rows;
     const auto decoded =
         decodeLegacyCsv(csv, LegacyOrientation::RowsThenColumns);
     CHECK(decoded);
@@ -354,6 +354,12 @@ TEST(codec_legacy_orientation_and_channel_compatibility)
           std::vector<std::size_t>({0, 3, 1, 4, 2, 5}));
     CHECK(decoded.value().settings().phase == PhasePolicy::LegacyAbsolute);
     CHECK(!decodeLegacyCsv(csv, LegacyOrientation::ColumnsThenRows));
+
+    const auto alternateCsv = "1, 3, 2\r\n" + rows;
+    const auto alternate =
+        decodeLegacyCsv(alternateCsv, LegacyOrientation::ColumnsThenRows);
+    CHECK(alternate);
+    CHECK(alternate.value() == decoded.value());
 }
 
 TEST(codec_legacy_bad_numbers_never_become_zero)
